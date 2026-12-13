@@ -631,7 +631,7 @@
           throw new Error(`HTTP ${res.status}`);
         }
 
-        summaryEl.textContent = `Sayın ${parentName}, ${studentAge} yaş öğrenciniz için "${mainTopic}" odaklı ücretsiz ön görüşme talebiniz kaydedildi ve focuslabio@gmail.com adresine iletildi. Ekibimiz (${contactInfo}) üzerinden en kısa sürede dönüş yapacaktır.`;
+        summaryEl.textContent = `Sayın ${parentName}, ${studentAge} yaş öğrenciniz için "${mainTopic}" odaklı ücretsiz ön görüşme talebiniz kaydedildi ve focuslaboi27@gmail.com adresine iletildi. Ekibimiz (${contactInfo}) üzerinden en kısa sürede dönüş yapacaktır.`;
         form.hidden = true;
         successBox.hidden = false;
       } catch (_err) {
@@ -640,7 +640,7 @@
           `Veli Adı Soyadı: ${parentName}\nTelefon / E-posta: ${contactInfo}\nÖğrenci Yaşı: ${studentAge}\nGözlemlenen Konu: ${mainTopic}\nNot: ${parentNote || "-"}`
         );
         if (statusError) {
-          statusError.innerHTML = `Gönderim sırasında geçici bir bağlantı sorunu oluştu. Talebinizi tek tıkla <a href="mailto:focuslabio@gmail.com?subject=${subject}&body=${body}">focuslabio@gmail.com adresine e-posta olarak gönderebilirsiniz</a>.`;
+          statusError.innerHTML = `Gönderim sırasında geçici bir bağlantı sorunu oluştu. Talebinizi tek tıkla <a href="mailto:focuslaboi27@gmail.com?subject=${subject}&body=${body}">focuslaboi27@gmail.com adresine e-posta olarak gönderebilirsiniz</a>.`;
           statusError.hidden = false;
         }
       } finally {
