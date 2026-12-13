@@ -610,29 +610,28 @@
       }
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/focuslabio@gmail.com", {
+        const body = new URLSearchParams({
+          "form-name": "on-gorusme",
+          parentName,
+          contactInfo,
+          studentAge: `${studentAge} Yaş`,
+          mainTopic,
+          parentNote: parentNote || "-",
+        });
+
+        const res = await fetch("/", {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
+            "Content-Type": "application/x-www-form-urlencoded",
           },
-          body: JSON.stringify({
-            "Veli Adı Soyadı": parentName,
-            "Telefon / E-posta": contactInfo,
-            "Öğrenci Yaşı": `${studentAge} Yaş`,
-            "Gözlemlenen Temel Konu": mainTopic,
-            "Veli Notu": parentNote || "-",
-            _subject: `FocusLab — Yeni Ücretsiz Ön Görüşme Talebi (${parentName})`,
-            _template: "table",
-            _captcha: "false",
-          }),
+          body: body.toString(),
         });
 
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
 
-        summaryEl.textContent = `Sayın ${parentName}, ${studentAge} yaş öğrenciniz için "${mainTopic}" odaklı ücretsiz ön görüşme talebiniz focuslabio@gmail.com adresine iletildi. Ekibimiz (${contactInfo}) üzerinden en kısa sürede dönüş yapacaktır.`;
+        summaryEl.textContent = `Sayın ${parentName}, ${studentAge} yaş öğrenciniz için "${mainTopic}" odaklı ücretsiz ön görüşme talebiniz kaydedildi ve focuslabio@gmail.com adresine iletildi. Ekibimiz (${contactInfo}) üzerinden en kısa sürede dönüş yapacaktır.`;
         form.hidden = true;
         successBox.hidden = false;
       } catch (_err) {
